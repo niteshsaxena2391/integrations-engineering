@@ -1,0 +1,39 @@
+{
+  "name": "integrations-engineering",
+  "schemaVersion": 1,
+  "profiles": {
+    "common": {
+      "description": "Editor settings, line endings, secret scan config, commit message check, agent rules.",
+      "files": [
+        ".editorconfig",
+        ".gitattributes",
+        ".gitleaks.toml",
+        ".husky/commit-msg",
+        "AGENTS.md",
+        ".standards/hooks/check-agent-command.ps1",
+        ".standards/hooks/format-edited-file.ps1"
+      ]
+    },
+    "dotnet": {
+      "description": ".NET SDK pin, analyzer settings, format and build checks, Husky.Net hooks.",
+      "requires": ["common"],
+      "files": [
+        "global.json",
+        "Directory.Build.props",
+        ".config/dotnet-tools.json",
+        ".husky/pre-commit",
+        ".standards/checks/dotnet-checks.ps1"
+      ]
+    },
+    "web-assets": {
+      "description": "Front-end lint for CSS, JS and Razor CSS/JS.",
+      "requires": ["common"],
+      "files": [
+        "package.json",
+        ".prettierrc.json",
+        ".stylelintrc.json",
+        "eslint.config.mjs"
+      ]
+    }
+  }
+}
