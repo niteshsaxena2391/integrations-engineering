@@ -1,38 +1,43 @@
 {
   "name": "integrations-engineering",
   "schemaVersion": 1,
+  "_comment": "Each profile file is read from profiles/<profile>/<file> in this repo and copied to <file> in the application repo.",
   "profiles": {
     "common": {
-      "description": "Editor settings, line endings, secret scan config, commit message check, agent rules.",
+      "description": "Editor settings, line endings, secret scan config, commit message check, git hook runner, agent rules and agent hooks, and the sync script itself.",
       "files": [
         ".editorconfig",
         ".gitattributes",
         ".gitleaks.toml",
-        ".husky/commit-msg",
-        "AGENTS.md",
+        ".husky/task-runner.json",
+        ".claude/settings.json",
+        ".standards/sync.ps1",
+        ".standards/AGENTS.md",
+        ".standards/checks/run-pre-commit.ps1",
+        ".standards/checks/commit-msg.ps1",
         ".standards/hooks/check-agent-command.ps1",
         ".standards/hooks/format-edited-file.ps1"
       ]
     },
     "dotnet": {
-      "description": ".NET SDK pin, analyzer settings, format and build checks, Husky.Net hooks.",
+      "description": ".NET SDK pin, analyzer settings, restore-time sync and hook install, format, build and test checks.",
       "requires": ["common"],
       "files": [
         "global.json",
         "Directory.Build.props",
         ".config/dotnet-tools.json",
-        ".husky/pre-commit",
         ".standards/checks/dotnet-checks.ps1"
       ]
     },
     "web-assets": {
-      "description": "Front-end lint for CSS, JS and Razor CSS/JS.",
+      "description": "Prettier, Stylelint and ESLint for CSS and JS, installed into .standards/web.",
       "requires": ["common"],
       "files": [
-        "package.json",
-        ".prettierrc.json",
-        ".stylelintrc.json",
-        "eslint.config.mjs"
+        ".standards/web/package.json",
+        ".standards/web/.prettierrc.json",
+        ".standards/web/.stylelintrc.json",
+        ".standards/web/eslint.config.mjs",
+        ".standards/checks/web-checks.ps1"
       ]
     }
   }

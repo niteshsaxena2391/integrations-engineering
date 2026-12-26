@@ -1,0 +1,17 @@
+{
+  "$schema": "https://alirezanet.github.io/Husky.Net/schema.json",
+  "tasks": [
+    {
+      "name": "Pre-commit checks",
+      "group": "pre-commit",
+      "command": "pwsh",
+      "args": ["-NoProfile", "-File", ".standards/checks/run-pre-commit.ps1"]
+    },
+    {
+      "name": "Commit message",
+      "group": "commit-msg",
+      "command": "pwsh",
+      "args": ["-NoProfile", "-File", ".standards/checks/commit-msg.ps1"]
+    }
+  ]
+}

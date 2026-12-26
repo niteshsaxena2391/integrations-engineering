@@ -1,0 +1,12 @@
+# Shared secret-scan config. Extends the gitleaks default rules.
+title = "integrations-engineering secret scan"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Generated output and dependency folders"
+paths = [
+  '''(^|/)(bin|obj|node_modules)/''',
+  '''(^|/)package-lock\.json$''',
+]
