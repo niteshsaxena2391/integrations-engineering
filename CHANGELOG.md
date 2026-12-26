@@ -1,8 +1,15 @@
 # Changelog
 
-All notable changes to the shared standards. Versions follow the rules in README.md.
+All notable changes to the shared standards. Every push to `main` bumps the version. Patch only, for now;
+minor and major are decided in pull requests (see README, "Version rule").
 
-## Unreleased
+## v1.0.1
+
+- `dotnet` restore targets now run on `dotnet restore`, not only on `msbuild -t:Restore`.
+- `sync.ps1` works without `-Target`: it uses the repo above the script, or the current folder.
+- Documentation generation is on, so IDE0005 (unused usings) runs during build. CS1591 is suppressed.
+
+## v1.0.0
 
 - Added the `common`, `dotnet` and `web-assets` profiles.
 - Added `sync.ps1`, which copies the profile files into an application repo and writes

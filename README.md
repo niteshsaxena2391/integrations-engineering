@@ -149,11 +149,18 @@ Synced files are overwritten on sync. Put local changes here instead:
 ## Changing a rule
 
 1. Edit the file in `profiles/<profile>/` in this repo.
-2. Add an entry to `CHANGELOG.md`.
-3. Tag a new version.
+2. Bump the version (see the rule below), and add an entry to `CHANGELOG.md`.
+3. Push to `main`, then tag the new version.
 4. Update `standards.json` in each application repo to the new tag, run restore, and commit.
 
-**Versioning:**
+**Version rule:** every push to `main` bumps the version. For now, every bump is a patch (`v1.0.1`, then `v1.0.2`).
+A push that does not change a shipped file still bumps the patch, so the tag always matches `main`.
+Choosing minor and major bumps moves to pull requests later, and is decided there.
+
+**Why the rule matters:** sync decides what to copy by comparing the version and file hashes. If a file
+changes without a version bump, application repos keep the old copy and the change is not picked up.
+
+**Semantic versioning, for when PRs take over:**
 - Patch (`v1.0.1`): a fix that changes no check's outcome for code that already passes.
 - Minor (`v1.1.0`): a new rule, check or profile, where existing code still passes.
 - Major (`v2.0.0`): a rule that makes existing code fail, or a change to the sync format or the lock file.
@@ -173,7 +180,8 @@ workflow and branch protection, which are the next phase.
 - [x] Repo scaffold, README, manifest and changelog
 - [x] `common`, `dotnet` and `web-assets` profile files
 - [x] `sync.ps1`, tested locally against a scratch repo (copy, verify, hand-edit detection, repair)
-- [ ] Fetch from GitHub by tag (not tested until `v1.0.0` exists)
-- [ ] Husky.Net and the restore targets, tested in a real application repo
+- [x] Fetch from GitHub by tag, tested in `munson-api` with `v1.0.0`
+- [x] Husky.Net install and restore targets, tested in `munson-api` (pre-commit checks pass; rejects a fake secret and a badly formatted file)
 - [ ] Reusable CI workflow (next phase)
-- [ ] First tag `v1.0.0` (waiting for approval)
+- [x] Tag `v1.0.0`
+- [ ] Tag `v1.0.1` (in progress)

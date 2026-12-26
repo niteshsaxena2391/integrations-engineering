@@ -15,12 +15,20 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Target = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
+    [string]$Target,
     [string]$Source,
     [switch]$Verify
 )
 
 $ErrorActionPreference = 'Stop'
+
+# Default target: the repo above this script (.standards/..). Falls back to the current folder when
+# the script path is not known, which can happen when the script is started from some shells.
+if (-not $Target) {
+    $Target = if ($PSScriptRoot) { Split-Path -Parent $PSScriptRoot } else { (Get-Location).Path }
+}
+$Target = (Resolve-Path -LiteralPath $Target).Path
+
 $StandardsRepo = 'https://github.com/niteshsaxena2391/integrations-engineering.git'
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 
