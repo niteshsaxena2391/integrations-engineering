@@ -3,6 +3,11 @@
 All notable changes to the shared standards. Every push to `main` bumps the version. Patch only, for now;
 minor and major are decided in pull requests (see README, "Version rule").
 
+## v1.0.6
+
+- fix(sync): silence detached HEAD advice when cloning the tag
+- fix(hooks): run pre-commit and commit-msg hooks on commit
+
 ## v1.0.5
 
 - feat(tools): install lint tools on Linux and add CI quality gates
