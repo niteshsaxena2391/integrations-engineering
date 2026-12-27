@@ -3,6 +3,13 @@
 All notable changes to the shared standards. Every push to `main` bumps the version. Patch only, for now;
 minor and major are decided in pull requests (see README, "Version rule").
 
+## v1.0.4
+
+- docs: document restore-installed linters and Chocolatey install
+- fix(hooks): put installed lint tools on PATH in pre-commit
+- feat(dotnet): run lint tool install during restore
+- feat(tools): install pinned gitleaks, actionlint and hadolint on restore
+
 ## v1.0.3
 
 - style(profiles): format JSON files with Prettier
