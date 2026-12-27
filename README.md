@@ -76,6 +76,18 @@ Install once per machine. Windows commands are shown; the tools are cross-platfo
 
 If a check cannot find one of these tools, it stops and prints the install command.
 
+**Installed by restore, nothing to do by hand:** the Husky.Net hook tool (`dotnet tool restore`, from `.config/dotnet-tools.json`), and the web lint tools (Prettier, Stylelint, ESLint, via `npm install` into `.standards/web`).
+
+**Required before restore:** PowerShell 7 (the restore sync runs `pwsh`, so restore fails without it), the .NET SDK named in `global.json`, and Git. Node.js is needed for the web lint tools. Restore still succeeds without it, but the web checks then stop with an install message.
+
+**Gitleaks, actionlint and hadolint** are installed by restore on Windows. `tools/install-tools.ps1` downloads each pinned release (versions in `tools/tools.json`) from its GitHub release, checks the SHA-256 against the release's checksum file, and caches it in `%LOCALAPPDATA%\integrations-engineering\tools`. The pre-commit check puts those folders on PATH. A checksum mismatch stops the install and installs nothing. If the download fails (offline), restore warns and the pre-commit check reports the missing tool.
+
+You can also install them yourself, with a package manager:
+- winget: `winget install Gitleaks.Gitleaks`, `winget install rhysd.actionlint`, `winget install hadolint.hadolint`
+- Chocolatey: `choco install gitleaks actionlint hadolint`. The Chocolatey hadolint package is 2.15.1, older than the 2.17.0 that restore pins.
+
+No upstream project publishes these tools to NuGet or npm.
+
 ## Adding the standards to an application repo
 
 1. Create `standards.json` in the application repo root:
