@@ -3,6 +3,10 @@
 All notable changes to the shared standards. Every push to `main` bumps the version. Patch only, for now;
 minor and major are decided in pull requests (see README, "Version rule").
 
+## v1.0.5
+
+- feat(tools): install lint tools on Linux and add CI quality gates
+
 ## v1.0.4
 
 - docs: document restore-installed linters and Chocolatey install
