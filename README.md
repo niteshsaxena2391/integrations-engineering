@@ -101,6 +101,8 @@ synced files are committed.
   any file hash differs, it syncs. Otherwise it does nothing.
 - To fetch, it clones this repo at the tag into a per-user cache (`%LOCALAPPDATA%\integrations-engineering\<tag>`).
 - It copies the profile files and writes the lock with a SHA-256 hash of each file.
+- Synced files are written with LF line endings. Hashes are taken over the LF text, so a Windows checkout with
+  CRLF (git `autocrlf`) and a Linux checkout give the same hash.
 - It removes files that an earlier version wrote and the new version no longer ships.
 - With `-Verify`, it only checks, and fails if a synced file was edited by hand. The pre-commit check
   calls it this way.

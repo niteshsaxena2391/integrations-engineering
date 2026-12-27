@@ -32,8 +32,16 @@ $Target = (Resolve-Path -LiteralPath $Target).Path
 $StandardsRepo = 'https://github.com/niteshsaxena2391/integrations-engineering.git'
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
 
+# Synced files are LF. The hash is taken over the LF text, so a CRLF checkout (git autocrlf on Windows)
+# and an LF checkout (Linux CI) give the same hash.
+function Read-LfText([string]$Path) {
+    [System.IO.File]::ReadAllText($Path) -replace "`r`n", "`n"
+}
+
 function Get-Sha256([string]$Path) {
-    (Get-FileHash -Algorithm SHA256 -LiteralPath $Path).Hash.ToLowerInvariant()
+    $bytes = $Utf8NoBom.GetBytes((Read-LfText $Path))
+    $digest = [System.Security.Cryptography.SHA256]::HashData($bytes)
+    -join ($digest | ForEach-Object { $_.ToString('x2') })
 }
 
 function Get-StandardsCheckout([string]$Tag) {
@@ -117,7 +125,7 @@ $hashes = [ordered]@{}
 foreach ($file in $wanted.Keys) {
     $dest = Join-Path $Target $file
     New-Item -ItemType Directory -Force -Path (Split-Path $dest) | Out-Null
-    Copy-Item -LiteralPath $wanted[$file] -Destination $dest -Force
+    [System.IO.File]::WriteAllText($dest, (Read-LfText $wanted[$file]), $Utf8NoBom)
     $hashes[$file] = Get-Sha256 $dest
 }
 
