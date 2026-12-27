@@ -9,7 +9,7 @@ export default [
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
-      globals: { ...globals.browser },
+      globals: { ...globals.browser, Blazor: 'readonly' },
     },
     rules: {
       eqeqeq: 'error',

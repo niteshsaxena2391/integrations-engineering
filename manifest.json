@@ -33,6 +33,8 @@
       "description": "Prettier, Stylelint and ESLint for CSS and JS, installed into .standards/web.",
       "requires": ["common"],
       "files": [
+        ".prettierignore",
+        ".standards/web/.gitignore",
         ".standards/web/package.json",
         ".standards/web/.prettierrc.json",
         ".standards/web/.stylelintrc.json",
