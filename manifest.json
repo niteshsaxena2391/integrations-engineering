@@ -10,6 +10,8 @@
         ".gitattributes",
         ".gitleaks.toml",
         ".husky/task-runner.json",
+        ".husky/pre-commit",
+        ".husky/commit-msg",
         ".claude/settings.json",
         ".standards/sync.ps1",
         ".standards/AGENTS.md",

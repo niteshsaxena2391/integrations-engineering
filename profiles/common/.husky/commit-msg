@@ -1,0 +1,5 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Runs the commit-msg group from .husky/task-runner.json (checks/commit-msg.ps1).
+dotnet husky run --group commit-msg
