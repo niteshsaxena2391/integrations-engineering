@@ -3,6 +3,10 @@
 All notable changes to the shared standards. Every push to `main` bumps the version. Patch only, for now;
 minor and major are decided in pull requests (see README, "Version rule").
 
+## v1.0.2
+
+- ci: bump patch version and tag on every push to main
+
 ## v1.0.1
 
 - `dotnet` restore targets now run on `dotnet restore`, not only on `msbuild -t:Restore`.
