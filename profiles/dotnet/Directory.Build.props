@@ -30,6 +30,13 @@
     <Exec Command="dotnet husky install" WorkingDirectory="$(MSBuildThisFileDirectory)" ContinueOnError="true" />
   </Target>
 
+  <!-- Downloads the pinned gitleaks, actionlint and hadolint release binaries (Windows). Offline restore only warns. -->
+  <Target Name="InstallLintTools" AfterTargets="InstallHooks"
+          Condition="'$(HUSKY)' != '0' And Exists('$(MSBuildThisFileDirectory).standards/tools/install-tools.ps1')">
+    <Exec Command="pwsh -NoProfile -File &quot;$(MSBuildThisFileDirectory).standards/tools/install-tools.ps1&quot;"
+          WorkingDirectory="$(MSBuildThisFileDirectory)" ContinueOnError="true" />
+  </Target>
+
   <Target Name="InstallWebChecks" AfterTargets="InstallHooks"
           Condition="'$(HUSKY)' != '0' And Exists('$(MSBuildThisFileDirectory).standards/web/package.json')">
     <Exec Command="npm install --no-audit --no-fund --prefix .standards/web"
