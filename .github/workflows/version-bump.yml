@@ -1,0 +1,31 @@
+name: Version bump
+
+# Every push to main gets the next patch version: CHANGELOG entry, commit, tag.
+# The bump commit is skipped by message, so it cannot start another bump.
+# GITHUB_TOKEN pushes do not start new workflow runs either; the message check
+# is kept as a second guard in case the token is ever changed to a PAT or App token.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: version-bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    if: ${{ !startsWith(github.event.head_commit.message, 'chore(release):') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main with full history and tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Bump patch version and tag
+        run: bash .github/scripts/bump-version.sh

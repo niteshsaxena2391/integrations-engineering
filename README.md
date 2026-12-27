@@ -149,11 +149,11 @@ Synced files are overwritten on sync. Put local changes here instead:
 ## Changing a rule
 
 1. Edit the file in `profiles/<profile>/` in this repo.
-2. Bump the version (see the rule below), and add an entry to `CHANGELOG.md`.
-3. Push to `main`, then tag the new version.
-4. Update `standards.json` in each application repo to the new tag, run restore, and commit.
+2. Push to `main`. CI (`.github/workflows/version-bump.yml`) bumps the version, adds a `CHANGELOG.md` section, commits, and tags the commit. Do not bump or tag by hand.
+3. Update `standards.json` in each application repo to the new tag, run restore, and commit.
 
 **Version rule:** every push to `main` bumps the version. For now, every bump is a patch (`v1.0.1`, then `v1.0.2`).
+CI works out the next version from the latest `vX.Y.Z` tag. The CHANGELOG section lists the commit subjects since that tag, so write clear commit subjects.
 A push that does not change a shipped file still bumps the patch, so the tag always matches `main`.
 Choosing minor and major bumps moves to pull requests later, and is decided there.
 
