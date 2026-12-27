@@ -3,6 +3,13 @@
 $ErrorActionPreference = 'Stop'
 Set-Location (git rev-parse --show-toplevel)
 
+# Lint tools that restore installed into the per-user cache (tools/install-tools.ps1). Their folders go first on PATH.
+# If the install fails, the tool check below still runs and reports the missing tool with an install hint.
+if (Test-Path -LiteralPath '.standards/tools/install-tools.ps1') {
+    $toolDirs = @(pwsh -NoProfile -File .standards/tools/install-tools.ps1 2>$null)
+    if ($toolDirs.Count -gt 0) { $env:PATH = (($toolDirs + $env:PATH) -join [IO.Path]::PathSeparator) }
+}
+
 function Assert-Tool([string]$Name, [string]$InstallHint) {
     if (-not (Get-Command $Name -ErrorAction SilentlyContinue)) {
         throw "'$Name' is not installed. Install it with: $InstallHint"
