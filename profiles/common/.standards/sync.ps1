@@ -50,7 +50,7 @@ function Get-StandardsCheckout([string]$Tag) {
     $dir = Join-Path (Join-Path $cacheRoot 'integrations-engineering') $Tag
     if (-not (Test-Path -LiteralPath (Join-Path $dir 'manifest.json'))) {
         New-Item -ItemType Directory -Force -Path (Split-Path $dir) | Out-Null
-        git clone --quiet --depth 1 --branch $Tag $StandardsRepo $dir
+        git -c advice.detachedHead=false clone --quiet --depth 1 --branch $Tag $StandardsRepo $dir
         if ($LASTEXITCODE -ne 0) { throw "Could not fetch $StandardsRepo at $Tag." }
     }
     return $dir
