@@ -3,6 +3,12 @@
 All notable changes to the shared standards. Every push to `main` bumps the version. Patch only, for now;
 minor and major are decided in pull requests (see README, "Version rule").
 
+## v1.0.3
+
+- style(profiles): format JSON files with Prettier
+- feat(web-assets): ship ignore files and fix lint config
+- fix(sync): write and hash LF line endings
+
 ## v1.0.2
 
 - ci: bump patch version and tag on every push to main
