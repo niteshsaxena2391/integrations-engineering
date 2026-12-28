@@ -3,6 +3,10 @@
 All notable changes to the shared standards. Every push to `main` bumps the version. Patch only, for now;
 minor and major are decided in pull requests (see README, "Version rule").
 
+## v1.0.8
+
+- feat(checks): quality report on the PR, PR title and conflict marker checks
+
 ## v1.0.7
 
 - feat(checks): branch coverage gate for CI
