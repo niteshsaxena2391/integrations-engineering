@@ -5,7 +5,8 @@
     Runs the solution's tests with coverage (XPlat Code Coverage, Cobertura, settings from coverlet.runsettings).
     Branch coverage is covered branches / valid branches, summed over all test reports.
     -BaseDir: a checkout of the PR's base branch. The same measurement runs there, and the tree must not be lower.
-    A repo with no test project counts as 0%. Writes a summary to the GitHub job summary when it runs in Actions.
+    A repo with no test project counts as 0%. Writes a summary to the GitHub job summary when it runs in Actions,
+    and the numbers to coverage-result.json in the runner temp folder (read by pr-report.ps1).
 #>
 [CmdletBinding()]
 param(
@@ -14,6 +15,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$reportDir = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { [IO.Path]::GetTempPath() }
 
 function Get-BranchCoverage([string]$Dir) {
     Push-Location $Dir
@@ -21,7 +23,7 @@ function Get-BranchCoverage([string]$Dir) {
         $testProjects = @(Get-ChildItem -Recurse -File -Filter '*.Tests.csproj' |
             Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' })
         if ($testProjects.Count -eq 0) {
-            return [pscustomobject]@{ Covered = 0; Valid = 0; Percent = 0.0; Note = 'no test project' }
+            return [pscustomobject]@{ Covered = 0; Valid = 0; Percent = 0.0; TestsPassed = 0; TestsFailed = 0; Note = 'no test project' }
         }
 
         $solution = Get-ChildItem -File | Where-Object { $_.Extension -in '.slnx', '.sln' } | Select-Object -First 1
@@ -31,8 +33,19 @@ function Get-BranchCoverage([string]$Dir) {
         $settings = @()
         if (Test-Path -LiteralPath 'coverlet.runsettings') { $settings = @('--settings', 'coverlet.runsettings') }
 
-        dotnet test $solution.FullName -c Release --collect:'XPlat Code Coverage' @settings --results-directory $results | Out-Host
+        $output = dotnet test $solution.FullName -c Release --collect:'XPlat Code Coverage' @settings --results-directory $results 2>&1 | ForEach-Object { "$_" }
+        $output | Out-Host
         if ($LASTEXITCODE -ne 0) { throw "Tests failed in $Dir." }
+
+        # One summary line per test assembly: "Passed!  - Failed:     0, Passed:    45, ...".
+        $testsPassed = 0
+        $testsFailed = 0
+        foreach ($line in $output) {
+            if ($line -match '(Passed|Failed)!\s+-\s+Failed:\s+(\d+),\s+Passed:\s+(\d+)') {
+                $testsFailed += [int]$matches[2]
+                $testsPassed += [int]$matches[3]
+            }
+        }
 
         $reports = @(Get-ChildItem -LiteralPath $results -Recurse -File -Filter 'coverage.cobertura.xml')
         if ($reports.Count -eq 0) { throw "No coverage report was produced in $Dir." }
@@ -45,7 +58,7 @@ function Get-BranchCoverage([string]$Dir) {
             $valid += [int]$xml.coverage.'branches-valid'
         }
         $percent = if ($valid -eq 0) { 100.0 } else { [math]::Round(100.0 * $covered / $valid, 2) }
-        return [pscustomobject]@{ Covered = $covered; Valid = $valid; Percent = $percent; Note = '' }
+        return [pscustomobject]@{ Covered = $covered; Valid = $valid; Percent = $percent; TestsPassed = $testsPassed; TestsFailed = $testsFailed; Note = '' }
     } finally {
         Pop-Location
     }
@@ -68,6 +81,9 @@ if ($BaseDir) {
     }
     $baseRow = $base
 }
+
+[ordered]@{ minimum = $Minimum; head = $head; base = $baseRow; passed = ($failures.Count -eq 0) } |
+    ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $reportDir 'coverage-result.json') -Encoding utf8
 
 if ($env:GITHUB_STEP_SUMMARY) {
     $rows = @('| Branch coverage | Covered | Valid | Percent |', '|---|---|---|---|')

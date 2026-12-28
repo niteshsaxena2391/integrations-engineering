@@ -18,6 +18,7 @@
         ".standards/checks/run-pre-commit.ps1",
         ".standards/checks/commit-msg.ps1",
         ".standards/checks/ci-checks.ps1",
+        ".standards/checks/pr-report.ps1",
         ".standards/tools/install-tools.ps1",
         ".standards/tools/tools.json",
         ".standards/hooks/check-agent-command.ps1",
