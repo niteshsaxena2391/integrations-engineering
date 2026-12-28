@@ -32,6 +32,10 @@ foreach ($dockerfile in $dockerfiles) {
 if (Test-Path -LiteralPath '.standards/checks/dotnet-checks.ps1') {
     Invoke-Step '.NET checks' { pwsh -NoProfile -File .standards/checks/dotnet-checks.ps1 }
 }
+if (Test-Path -LiteralPath '.standards/checks/coverage-gate.ps1') {
+    # On a pull request, COVERAGE_BASE_DIR is a checkout of the base branch: the change must not be below it.
+    Invoke-Step 'Branch coverage (minimum 80%, not below the PR base)' { pwsh -NoProfile -File .standards/checks/coverage-gate.ps1 -BaseDir "$env:COVERAGE_BASE_DIR" }
+}
 if (Test-Path -LiteralPath '.standards/checks/web-checks.ps1') {
     Invoke-Step 'Web checks' { pwsh -NoProfile -File .standards/checks/web-checks.ps1 }
 }

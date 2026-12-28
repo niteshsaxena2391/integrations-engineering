@@ -31,7 +31,8 @@
         "global.json",
         "Directory.Build.props",
         ".config/dotnet-tools.json",
-        ".standards/checks/dotnet-checks.ps1"
+        ".standards/checks/dotnet-checks.ps1",
+        ".standards/checks/coverage-gate.ps1"
       ]
     },
     "web-assets": {
