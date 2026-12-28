@@ -3,6 +3,10 @@
 All notable changes to the shared standards. Every push to `main` bumps the version. Patch only, for now;
 minor and major are decided in pull requests (see README, "Version rule").
 
+## v1.0.7
+
+- feat(checks): branch coverage gate for CI
+
 ## v1.0.6
 
 - fix(sync): silence detached HEAD advice when cloning the tag
